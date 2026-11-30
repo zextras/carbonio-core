@@ -1247,7 +1247,7 @@ sub setLdapDefaults {
     $config{HTTPPORT}              = 80      if ( $config{HTTPPORT} eq 0 );
     $config{HTTPSPORT}             = 443     if ( $config{HTTPSPORT} eq 0 );
     $config{MODE}                  = "https" if ( $config{MODE} eq "" );
-    $config{PROXYMODE}             = "https" if ( $config{PROXYMODE} eq "" );
+    $config{PROXYMODE}             = "redirect" if ( $config{PROXYMODE} eq "" );
 
     if ( isInstalled("carbonio-proxy") && isEnabled("carbonio-proxy") ) {
         if ( $config{MAILPROXY} eq "TRUE" ) {
@@ -1596,7 +1596,7 @@ sub setDefaults {
     }
 
     $config{MODE}      = "https";
-    $config{PROXYMODE} = "https";
+    $config{PROXYMODE} = "redirect";
 
     $config{SYSTEMMEMORY}       = getSystemMemory();
     $config{MYSQLMEMORYPERCENT} = mysqlMemoryPercent( $config{SYSTEMMEMORY} );
@@ -5263,7 +5263,7 @@ sub configSetStoreDefaults {
             runAsZextras( "/opt/zextras/libexec/zmproxyconfig $upstream -m -e -o " . "-i $config{IMAPPORT}:$config{IMAPPROXYPORT}:$config{IMAPSSLPORT}:$config{IMAPSSLPROXYPORT} " . "-p $config{POPPORT}:$config{POPPROXYPORT}:$config{POPSSLPORT}:$config{POPSSLPROXYPORT} -H $config{HOSTNAME}" );
         }
         if ( $config{zimbraWebProxy} eq "TRUE" ) {
-            runAsZextras( "/opt/zextras/libexec/zmproxyconfig $upstream -w -e -o " . "-x $config{PROXYMODE} " . "-a $config{HTTPPORT}:$config{HTTPPROXYPORT}:$config{HTTPSPORT}:$config{HTTPSPROXYPORT} -H $config{HOSTNAME}" );
+            runAsZextras( "/opt/zextras/libexec/zmproxyconfig $upstream -w -e -o " . proxyModeArg() . "-a $config{HTTPPORT}:$config{HTTPPROXYPORT}:$config{HTTPSPORT}:$config{HTTPSPROXYPORT} -H $config{HOSTNAME}" );
         }
     }
 }
@@ -5411,6 +5411,25 @@ sub setProxyBits {
 
 }
 
+#
+# proxyModeArg is the zmproxyconfig -x option for PROXYMODE. The proxy mail
+# mode is a server attribute inherited from the global config ("redirect").
+# It is set on the server only when PROXYMODE differs from the global value;
+# otherwise -x is left out and a value the server holds is removed, so the
+# proxy follows the global config.
+#
+sub proxyModeArg {
+    my $global = getLdapConfigValue("zimbraReverseProxyMailMode");
+    if ( $config{PROXYMODE} ne "" && $config{PROXYMODE} ne $global ) {
+        return "-x $config{PROXYMODE} ";
+    }
+    if ( getRealLdapServerValue("zimbraReverseProxyMailMode") ne "" ) {
+        detail("Removing zimbraReverseProxyMailMode from $config{HOSTNAME}: it inherits $global from the global config.");
+        runAsZextras("$ZMPROV ms $config{HOSTNAME} zimbraReverseProxyMailMode ''");
+    }
+    return "";
+}
+
 sub configSetProxyPrefs {
     if ( isEnabled("carbonio-proxy") ) {
         if ( $config{STRICTSERVERNAMEENABLED} eq "yes" ) {
@@ -5438,7 +5457,7 @@ sub configSetProxyPrefs {
                 runAsZextras( "/opt/zextras/libexec/zmproxyconfig -m -d -o " . "-i $config{IMAPPORT}:$config{IMAPPROXYPORT}:$config{IMAPSSLPORT}:$config{IMAPSSLPROXYPORT} " . "-p $config{POPPORT}:$config{POPPROXYPORT}:$config{POPSSLPORT}:$config{POPSSLPROXYPORT} -H $config{HOSTNAME}" );
             }
             if ( $config{HTTPPROXY} eq "TRUE" ) {
-                runAsZextras( "/opt/zextras/libexec/zmproxyconfig $upstream -w -e -o " . " -x $config{PROXYMODE} " . "-a $config{HTTPPORT}:$config{HTTPPROXYPORT}:$config{HTTPSPORT}:$config{HTTPSPROXYPORT} -H $config{HOSTNAME}" );
+                runAsZextras( "/opt/zextras/libexec/zmproxyconfig $upstream -w -e -o " . proxyModeArg() . "-a $config{HTTPPORT}:$config{HTTPPROXYPORT}:$config{HTTPSPORT}:$config{HTTPSPROXYPORT} -H $config{HOSTNAME}" );
             }
             else {
                 runAsZextras( "/opt/zextras/libexec/zmproxyconfig -w -d -o " . "-x $config{MODE} " . "-a $config{HTTPPORT}:$config{HTTPPROXYPORT}:$config{HTTPSPORT}:$config{HTTPSPROXYPORT} -H $config{HOSTNAME}" );
