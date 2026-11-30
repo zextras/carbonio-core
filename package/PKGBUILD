@@ -321,10 +321,6 @@ _package() {
     "${pkgdir}/opt/zextras/bin/zmdhparam"
   install -D "${repodir}/src/bin/dumpenv.sh" \
     "${pkgdir}/opt/zextras/bin/zmdumpenv"
-  install -D "${repodir}/src/bin/fixcalendtime.sh" \
-    "${pkgdir}/opt/zextras/bin/zmfixcalendtime"
-  install -D "${repodir}/src/bin/fixcalprio.sh" \
-    "${pkgdir}/opt/zextras/bin/zmfixcalprio"
   install -D "${repodir}/src/bin/freshclamctl.sh" \
     "${pkgdir}/opt/zextras/bin/zmfreshclamctl"
   install -D "${repodir}/src/bin/gsautil.sh" \
@@ -403,8 +399,6 @@ _package() {
     "${pkgdir}/opt/zextras/bin/zmtotp"
   install -D "${repodir}/src/bin/trainsa.sh" \
     "${pkgdir}/opt/zextras/bin/zmtrainsa"
-  install -D "${repodir}/src/bin/tzupdate.sh" \
-    "${pkgdir}/opt/zextras/bin/zmtzupdate"
   install -D "${repodir}/src/bin/updateauthkeys.sh" \
     "${pkgdir}/opt/zextras/bin/zmupdateauthkeys"
   install -D "${repodir}/src/bin/volume.sh" \
