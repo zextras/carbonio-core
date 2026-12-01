@@ -442,6 +442,8 @@ _package() {
   install -Dm755 "${repodir}/src/libexec/cpustat.pl" \
     "${pkgdir}/opt/zextras/libexec/zmcpustat"
   install -Dm755 "${repodir}/src/libexec/dailyreport.pl" \
+    "${pkgdir}/opt/zextras/libexec/mtadeliveryreport"
+  ln -s mtadeliveryreport \
     "${pkgdir}/opt/zextras/libexec/zmdailyreport"
   install -Dm755 "${repodir}/src/libexec/dbintegrityreport.pl" \
     "${pkgdir}/opt/zextras/libexec/zmdbintegrityreport"

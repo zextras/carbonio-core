@@ -7,16 +7,16 @@
 
 =head1 NAME
 
-zmdailyreport - report on email usage
+mtadeliveryreport - report on email usage
 
 =head1 SYNOPSIS
 
-  zmdailyreport [options]
+  mtadeliveryreport [options]
 
   Options:
     --mail                 Send report via email, default is stdout
     --help                 This help message
-    --user                 User to deliver report to, default is localconfig smtp_destination
+    --user                 User to deliver report to, default is GlobalConfig carbonioNotificationRecipients or LocalConfig smtp_destination
 
 =cut
 use warnings;
@@ -176,22 +176,35 @@ sub getLdapServerConfigValue {
     return $val;
 }
 
-sub getLdapGlobalConfigValue {
+sub getLdapGlobalConfigValues {
     my $attrib = shift;
 
-    return (undef) unless ($attrib);
+    return () unless ($attrib);
 
-    # could consider redirecting STDERR to /dev/null
-    open( CONF, "/opt/zextras/bin/zmprov -l gcf '$attrib' |" )
+    open(my $conf, "-|", "/opt/zextras/bin/zmprov", "-l", "gcf", $attrib)
       or die("Open global config failed: $!");
 
-    my ( $key, $val );
-    while (<CONF>) {
+    my @values;
+    while (<$conf>) {
         chomp;
-        ( $key, $val ) = split( /:\s*/, $_, 2 );
-        # for now just assume a single value/attribute is requested
-        last if ($val);
+        my ($key, $val) = split(/:\s*/, $_, 2);
+
+        next unless ($key eq $attrib);
+        next unless (defined($val) && $val ne "");
+
+        push(@values, $val);
     }
+
+    close($conf)
+      or die("Failed to retrieve global config attribute '$attrib'\n");
+
+    return @values;
+}
+
+sub getLdapGlobalConfigValue {
+    my $attrib = shift;
+    my ($val) = getLdapGlobalConfigValues($attrib);
+
     return $val;
 }
 
@@ -200,38 +213,63 @@ sub sendEmailReport {
 
     my $data = $arg{data};    # @Report data for message body
 
-    my $subject      = "Daily mail report for $arg{day}";
-    my $from_address = getLocalConfig("smtp_source");
-    my $to_address;
-    if ($Opt{user}) {
-      $to_address = $Opt{user};
-    } else {
-      $to_address   = getLocalConfig("smtp_destination");
-    }
-    my $smtphost     = getLdapConfigValue("zimbraSmtpHostname") || "localhost";
-    my $smtpport     = getLdapConfigValue("zimbraSmtpPort") || 25;
+    my $subject = "Daily mail report for $arg{day}";
+    my $from_address =
+      getLdapGlobalConfigValue("carbonioNotificationFrom")
+      || getLocalConfig("smtp_source");
 
-    warn("DEBUG: Sending daily report to $to_address via $smtphost\n")
+    my @to_addresses;
+    if ($Opt{user}) {
+        @to_addresses = ($Opt{user});
+    } else {
+        @to_addresses =
+          getLdapGlobalConfigValues("carbonioNotificationRecipients");
+
+        unless (@to_addresses) {
+            my $destination = getLocalConfig("smtp_destination");
+            @to_addresses = ($destination)
+              if (defined($destination) && $destination ne "");
+        }
+    }
+
+    die("No notification sender configured\n")
+      unless (defined($from_address) && $from_address ne "");
+
+    die("No notification recipients configured\n")
+      unless (@to_addresses);
+
+    my $smtphost = getLdapConfigValue("zimbraSmtpHostname") || "localhost";
+    my $smtpport = getLdapConfigValue("zimbraSmtpPort") || 25;
+
+    my $recipients = join(", ", @to_addresses);
+
+    warn("DEBUG: Sending daily report to $recipients via $smtphost\n")
       if ($Debug);
 
     eval {
-	$ENV{MAILADDRESS} = $from_address;
-        my $mailer = Mail::Mailer->new( "smtp", Server => $smtphost, Port => $smtpport );
+        $ENV{MAILADDRESS} = $from_address;
+        my $mailer = Mail::Mailer->new(
+            "smtp",
+            Server => $smtphost,
+            Port   => $smtpport
+        );
+
         $mailer->open(
             {
                 From    => $from_address,
-                To      => $to_address,
+                To      => \@to_addresses,
                 Subject => $subject,
             }
         );
         print $mailer @$data;
         $mailer->close();
     };
+
     if ($@) {
         logError("Failed to email report using SMTP via '$smtphost': $@\n");
     }
     else {
-        warn("DEBUG: Email report sent to $to_address\n") if ($Debug);
+        warn("DEBUG: Email report sent to $recipients\n") if ($Debug);
     }
 }
 

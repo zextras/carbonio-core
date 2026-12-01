@@ -11,4 +11,4 @@
 #
 # Daily reports
 #
-30 23 * * * /opt/zextras/libexec/zmdailyreport -m
+30 23 * * * /opt/zextras/libexec/mtadeliveryreport -m
