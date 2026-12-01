@@ -1,3 +1,5 @@
+## [4.12.6](https://github.com/zextras/carbonio-core/compare/v4.12.5...v4.12.6) (2026-12-01)
+
 ## [4.12.5](https://github.com/zextras/carbonio-core/compare/v4.12.4...v4.12.5) (2026-11-30)
 
 ## [4.12.4](https://github.com/zextras/carbonio-core/compare/v4.12.3...v4.12.4) (2026-11-19)
