@@ -434,6 +434,8 @@ _package() {
   install -Dm755 "${repodir}/src/libexec/cpustat.pl" \
     "${pkgdir}/opt/zextras/libexec/zmcpustat"
   install -Dm755 "${repodir}/src/libexec/dailyreport.pl" \
+    "${pkgdir}/opt/zextras/libexec/mtadeliveryreport"
+  ln -s mtadeliveryreport \
     "${pkgdir}/opt/zextras/libexec/zmdailyreport"
   install -Dm755 "${repodir}/src/libexec/dbintegrityreport.pl" \
     "${pkgdir}/opt/zextras/libexec/zmdbintegrityreport"
@@ -614,7 +616,7 @@ _package() {
 
 _package_legacy() {
   local f
-  for f in crontab crontab.ldap crontab.logger crontab.mta crontab.store; do
+  for f in crontab crontab.ldap crontab.mta crontab.store; do
     install -D "${repodir}/config/cron/${f}" \
       "${pkgdir}/opt/zextras/conf/crontabs/${f}"
   done
