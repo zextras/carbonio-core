@@ -1,3 +1,9 @@
+## [4.12.7](https://github.com/zextras/carbonio-core/compare/v4.12.6...v4.12.7) (2026-12-01)
+
+### Bug Fixes
+
+* ZCT-2277: use GlobalConfig notification settings for MTA delivery reports ([#273](https://github.com/zextras/carbonio-core/issues/273)) ([612309f](https://github.com/zextras/carbonio-core/commit/612309fe7577ea6f688493f06665cc5c612a0cfb))
+
 ## [4.12.6](https://github.com/zextras/carbonio-core/compare/v4.12.5...v4.12.6) (2026-12-01)
 
 ## [4.12.5](https://github.com/zextras/carbonio-core/compare/v4.12.4...v4.12.5) (2026-11-30)
