@@ -14,8 +14,9 @@ mtadeliveryreport - report on email usage
   mtadeliveryreport [options]
 
   Options:
-    --mailreport    Send report via email, default is stdout
+    --mailreport           Send report via email, default is stdout
     --help                 This help message
+    --debug                Enable debug output
     --user                 User to deliver report to, default is GlobalConfig carbonioNotificationRecipients or LocalConfig smtp_destination
 
 =cut
@@ -263,10 +264,10 @@ sub sendEmailReport {
         ) or die("Failed to open SMTP mailer\n");
 
         print $mailer @$data
-        or die("Failed to write email report\n");
+            or die("Failed to write email report\n");
 
         $mailer->close()
-        or die("Failed to close SMTP mailer\n");
+            or die("Failed to close SMTP mailer\n");
     };
 
     if ($@) {
