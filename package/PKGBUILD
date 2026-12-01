@@ -624,7 +624,7 @@ _package() {
 
 _package_legacy() {
   local f
-  for f in crontab crontab.ldap crontab.logger crontab.mta crontab.store; do
+  for f in crontab crontab.ldap crontab.mta crontab.store; do
     install -D "${repodir}/config/cron/${f}" \
       "${pkgdir}/opt/zextras/conf/crontabs/${f}"
   done
