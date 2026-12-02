@@ -1,3 +1,9 @@
+## [4.12.8](https://github.com/zextras/carbonio-core/compare/v4.12.7...v4.12.8) (2026-12-02)
+
+### Bug Fixes
+
+* [CO-3629] let the proxy inherit zimbraReverseProxyMailMode from the global config ([#269](https://github.com/zextras/carbonio-core/issues/269)) ([aa110fc](https://github.com/zextras/carbonio-core/commit/aa110fc8bee3e48f9049881f53bbf5a88ec10fe5))
+
 ## [4.12.7](https://github.com/zextras/carbonio-core/compare/v4.12.6...v4.12.7) (2026-12-01)
 
 ### Bug Fixes
