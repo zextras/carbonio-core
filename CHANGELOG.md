@@ -1,3 +1,9 @@
+## [4.12.9](https://github.com/zextras/carbonio-core/compare/v4.12.8...v4.12.9) (2026-12-04)
+
+### Bug Fixes
+
+* **publiccode:** bump softwareVersion and releaseDate to 26.12.0 ([8da790c](https://github.com/zextras/carbonio-core/commit/8da790ceaa5cf9d0f63f65184d8fab45677a39f1))
+
 ## [4.12.8](https://github.com/zextras/carbonio-core/compare/v4.12.7...v4.12.8) (2026-12-02)
 
 ### Bug Fixes
