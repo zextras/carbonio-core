@@ -37,18 +37,20 @@ SECTION amavis
 
 SECTION antivirus DEPENDS amavis
 	REWRITE conf/clamd.conf.in conf/clamd.conf
-	REWRITE conf/freshclam.conf.in conf/freshclam.conf MODE 0600
-	VAR zimbraVirusWarnAdmin
-	VAR zimbraVirusDefinitionsUpdateFrequency
 	VAR zimbraVirusBlockEncryptedArchive
 	VAR zimbraMtaMaxMessageSize
 	VAR zimbraClamAVMaxThreads
 	VAR zimbraClamAVListenPort
 	VAR zimbraClamAVBindAddress
+	VAR carbonioClamAVReadTimeout
+	RESTART clamd
+
+SECTION freshclam
+	REWRITE conf/freshclam.conf.in conf/freshclam.conf MODE 0600
+	VAR zimbraVirusDefinitionsUpdateFrequency
 	VAR zimbraClamAVDatabaseMirror
 	VAR carbonioClamAVDatabaseCustomURL
-	VAR carbonioClamAVReadTimeout
-	RESTART antivirus mta
+	RESTART freshclam
 
 SECTION antispam DEPENDS amavis
 	REWRITE conf/salocal.cf.in data/spamassassin/localrules/salocal.cf
