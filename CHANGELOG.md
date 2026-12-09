@@ -1,3 +1,10 @@
+## [4.12.10](https://github.com/zextras/carbonio-core/compare/v4.12.9...v4.12.10) (2026-12-09)
+
+### Bug Fixes
+
+* [CO-5002] require carbonio-configd 1.14.19 ([082f97a](https://github.com/zextras/carbonio-core/commit/082f97a01d191698b8c60233bed109f9f1210e14))
+* [CO-5002] split freshclam out of the antivirus configd section ([e815a56](https://github.com/zextras/carbonio-core/commit/e815a56147fb72238b2ef62852d5063d82399fe3))
+
 ## [4.12.9](https://github.com/zextras/carbonio-core/compare/v4.12.8...v4.12.9) (2026-12-04)
 
 ### Bug Fixes
