@@ -23,7 +23,7 @@ arch=('any')
 depends__apt=(
   "adduser"
   "carbonio-common-appserver-conf"
-  "carbonio-configd>=1.14.17"
+  "carbonio-configd>=1.14.19"
   "carbonio-mailbox-jar"
   "carbonio-innotop"
   "carbonio-openjdk-cacerts"
@@ -80,7 +80,7 @@ depends__apt=(
 depends__ubuntu_noble=(
   "adduser"
   "carbonio-common-appserver-conf"
-  "carbonio-configd>=1.14.17"
+  "carbonio-configd>=1.14.19"
   "carbonio-mailbox-jar"
   "carbonio-innotop"
   "carbonio-openjdk-cacerts"
@@ -136,7 +136,7 @@ depends__ubuntu_noble=(
 )
 depends__yum=(
   "carbonio-common-appserver-conf"
-  "carbonio-configd>=1.14.17"
+  "carbonio-configd>=1.14.19"
   "carbonio-mailbox-jar"
   "carbonio-innotop"
   "carbonio-openjdk-cacerts"
