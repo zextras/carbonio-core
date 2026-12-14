@@ -5068,6 +5068,31 @@ sub configCreateCert {
         }
     }
 
+    if ( isInstalled("carbonio-turn-server") ) {
+        if ( !-f "/opt/zextras/conf/turn.crt" && !-f "/opt/zextras/ssl/carbonio/server/server.crt" ) {
+            progress("Creating carbonio-turn-server SSL certificate...");
+            $rc = runAsZextras("/opt/zextras/bin/zmcertmgr createcrt $needNewCert");
+            if ( $rc != 0 ) {
+                progress("failed.\n");
+                exit 1;
+            }
+            else {
+                progress("done.\n");
+            }
+        }
+        elsif ( $needNewCert ne "" && $ssl_cert_type eq "self" ) {
+            progress("Creating new carbonio-turn-server SSL certificate...");
+            $rc = runAsZextras("/opt/zextras/bin/zmcertmgr createcrt $needNewCert");
+            if ( $rc != 0 ) {
+                progress("failed.\n");
+                exit 1;
+            }
+            else {
+                progress("done.\n");
+            }
+        }
+    }
+
     configLog("configCreateCert");
 }
 
@@ -5187,6 +5212,29 @@ sub configInstallCert {
         }
         else {
             configLog("configInstallCertProxy");
+        }
+    }
+
+    if ( $configStatus{configInstallCertTurn} eq "CONFIGURED" && $needNewCert eq "" ) {
+        configLog("configInstallCertTurn");
+    }
+    elsif ( isInstalled("carbonio-turn-server") ) {
+        if ( !( -f "/opt/zextras/conf/turn.key" || -f "/opt/zextras/conf/turn.crt" )
+            || $needNewCert ne "" )
+        {
+            progress("Installing TURN SSL certificate...");
+            $rc = runAsZextras("/opt/zextras/bin/zmcertmgr deploycrt $ssl_cert_type");
+            if ( $rc != 0 ) {
+                progress("failed.\n");
+                exit 1;
+            }
+            else {
+                progress("done.\n");
+                configLog("configInstallCertTurn");
+            }
+        }
+        else {
+            configLog("configInstallCertTurn");
         }
     }
 
