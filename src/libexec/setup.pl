@@ -5219,11 +5219,11 @@ sub configInstallCert {
         configLog("configInstallCertTurn");
     }
     elsif ( isInstalled("carbonio-turn-server") ) {
-        if ( !( -f "/opt/zextras/conf/turn.key" || -f "/opt/zextras/conf/turn.crt" )
+        if ( !( -f "/opt/zextras/conf/turn.key" && -f "/opt/zextras/conf/turn.crt" )
             || $needNewCert ne "" )
         {
             progress("Installing TURN SSL certificate...");
-            $rc = runAsZextras("/opt/zextras/bin/zmcertmgr deploycrt $ssl_cert_type");
+            $rc = runAsZextras("/opt/zextras/bin/zmcertmgr deploycrt $ssl_cert_type -deploy turn -localonly");
             if ( $rc != 0 ) {
                 progress("failed.\n");
                 exit 1;
