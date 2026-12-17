@@ -1,3 +1,14 @@
+## [4.13.0](https://github.com/zextras/carbonio-core/compare/v4.12.10...v4.13.0) (2026-12-17)
+
+### Features
+
+* **setup:** create and deploy the carbonio-turn-server certificate like the proxy one ([5b1014f](https://github.com/zextras/carbonio-core/commit/5b1014f303135e8bc152e2cedcdff310046b34d7))
+
+### Bug Fixes
+
+* [CO-5040] require carbonio-configd 1.15.0 ([66a3ea5](https://github.com/zextras/carbonio-core/commit/66a3ea52b10f96b90cd2b7c518d49b40ca5fbae3)), references [zextras/carbonio-configd#238](https://github.com/zextras/carbonio-configd/issues/238)
+* **setup:** deploy the TURN certificate to turn only and require both files ([9732c63](https://github.com/zextras/carbonio-core/commit/9732c637bb3e1c9a3f28c5e14c9e0b096a622bb2))
+
 ## [4.12.10](https://github.com/zextras/carbonio-core/compare/v4.12.9...v4.12.10) (2026-12-09)
 
 ### Bug Fixes
