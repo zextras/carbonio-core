@@ -1,3 +1,9 @@
+## [4.13.1](https://github.com/zextras/carbonio-core/compare/v4.13.0...v4.13.1) (2026-12-24)
+
+### Bug Fixes
+
+* **ldap:** [CO-5140] start LDAP as zextras in ldapattributeupdate ([79ad866](https://github.com/zextras/carbonio-core/commit/79ad866e7cfd8d2689e7f9648ad7954819f6f7ea))
+
 ## [4.13.0](https://github.com/zextras/carbonio-core/compare/v4.12.10...v4.13.0) (2026-12-17)
 
 ### Features
