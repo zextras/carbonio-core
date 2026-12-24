@@ -63,7 +63,7 @@ if ( isSystemd() ) {
     sleep 5;
 }
 else {
-    system("/opt/zextras/bin/ldap start");
+    system("su - zextras -c '/opt/zextras/bin/ldap start'");
 }
 
 my @masters = split(/ /, $ldap_master_url);
