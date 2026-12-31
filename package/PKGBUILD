@@ -339,6 +339,8 @@ _package() {
     "${pkgdir}/opt/zextras/bin/zmlmtpinject"
   install -D "${repodir}/src/bin/localconfig.sh" \
     "${pkgdir}/opt/zextras/bin/zmlocalconfig"
+  install -D "${repodir}/src/bin/loginasaudit.sh" \
+    "${pkgdir}/opt/zextras/bin/zmloginasaudit"
   install -D "${repodir}/src/bin/mailbox.sh" \
     "${pkgdir}/opt/zextras/bin/zmmailbox"
   install -D "${repodir}/src/bin/mailboxdctl.sh" \
